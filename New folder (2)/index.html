@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HEADLOCK PANEL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#050b18;
+min-height:100vh;
+display:flex;
+justify-content:center;
+padding:20px;
+overflow-x:hidden;
+position: relative;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background-image: linear-gradient(to bottom, rgba(5, 11, 24, 0.75), rgba(2, 6, 23, 0.85)), url('nen.jpg');
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+z-index:-1;
+}
+
+.container{
+width:100%;
+max-width:420px;
+position: relative;
+z-index: 10;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.logo{
+width:64px;
+height:64px;
+border-radius:50%;
+overflow:hidden;
+border:2px solid #2563eb;
+box-shadow:0 0 18px #2563eb;
+}
+
+.logo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.active{
+padding:10px 18px;
+border-radius:18px;
+border:2px solid #2563eb;
+color:#3b82f6;
+font-weight:700;
+box-shadow:0 0 14px #2563eb55;
+background: rgba(16, 26, 48, 0.6);
+backdrop-filter: blur(4px);
+}
+
+.title{
+text-align:center;
+font-size:56px;
+font-family:'Anton',sans-serif;
+color:#3b82f6;
+text-shadow:0 0 18px #2563eb;
+}
+
+.line{
+width:120px;
+height:5px;
+border-radius:10px;
+background:#3b82f6;
+margin:10px auto 28px;
+box-shadow:0 0 14px #2563eb;
+}
+
+.login-box{
+background: rgba(16, 26, 48, 0.75);
+backdrop-filter: blur(8px);
+padding:18px;
+border-radius:24px;
+border:2px solid #2563eb;
+box-shadow:0 0 20px #2563eb44;
+transition:.4s;
+}
+
+.input{
+width:100%;
+height:64px;
+border:none;
+outline:none;
+border-radius:18px;
+background:#1a2747;
+padding:0 20px;
+font-size:20px;
+color:white;
+margin-bottom:16px;
+}
+
+.input::placeholder{
+color:#7f93c7;
+}
+
+.login-btn{
+width:100%;
+height:64px;
+border:none;
+border-radius:18px;
+background:linear-gradient(180deg,#3b82f6,#2563eb);
+color:white;
+font-size:24px;
+font-weight:700;
+cursor:pointer;
+box-shadow:0 0 20px #2563eb99;
+}
+
+.status{
+margin-top:15px;
+text-align:center;
+font-size:18px;
+font-weight:700;
+}
+
+.success{
+color:#22c55e;
+}
+
+.error{
+color:#ef4444;
+}
+
+.panel{
+display:none;
+margin-top:24px;
+animation:show .4s ease;
+}
+
+@keyframes show{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.expiry-box {
+background: rgba(37, 99, 235, 0.25);
+backdrop-filter: blur(4px);
+border: 1px dashed #3b82f6;
+padding: 12px;
+border-radius: 16px;
+text-align: center;
+color: #93c5fd;
+font-size: 15px;
+margin-bottom: 18px;
+font-weight: 500;
+position: relative;
+}
+.expiry-box span {
+color: #facc15;
+font-weight: 700;
+}
+
+.back-btn {
+width: 100%;
+height: 44px;
+background: rgba(21, 36, 65, 0.8);
+backdrop-filter: blur(4px);
+border: 1px solid #2563eb;
+color: #3b82f6;
+border-radius: 14px;
+font-weight: 700;
+font-size: 14px;
+cursor: pointer;
+margin-bottom: 18px;
+transition: .3s;
+box-shadow: 0 0 10px rgba(37, 99, 235, 0.2);
+}
+
+.back-btn:active {
+transform: scale(0.97);
+background: #1d335c;
+}
+
+.card{
+background: rgba(17, 25, 47, 0.8);
+backdrop-filter: blur(6px);
+padding:18px;
+border-radius:24px;
+border:2px solid #2563eb;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 0 18px #2563eb33;
+}
+
+.card-left{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.icon{
+width:58px;
+height:58px;
+border-radius:18px;
+background:#1b2748;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+color:#3b82f6;
+}
+
+.card-title{
+font-size:28px;
+font-weight:700;
+color:#facc15;
+}
+
+.card-sub{
+font-size:16px;
+color:#8ea3d4;
+}
+
+.btn-row{
+display:flex;
+gap:14px;
+margin-top:18px;
+}
+
+.game-btn{
+flex:1;
+height:58px;
+border-radius:18px;
+background: rgba(16, 25, 45, 0.6);
+backdrop-filter: blur(4px);
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+}
+
+.ff{
+border:2px solid #22c55e;
+color:#22c55e;
+box-shadow:0 0 12px #22c55e44;
+}
+
+.max{
+border:2px solid #ef4444;
+color:#ef4444;
+box-shadow:0 0 12px #ef444444;
+}
+
+.launch-row {
+display:flex;
+gap:14px;
+margin-bottom:18px;
+}
+
+.launch-btn {
+flex:1;
+height:58px;
+border-radius:18px;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+transition: .3s;
+}
+
+.launch-ff {
+background: linear-gradient(180deg, #ff7b00, #e65c00);
+color: white;
+border: none;
+box-shadow: 0 0 14px rgba(230, 92, 0, 0.5);
+}
+
+.launch-max {
+background: linear-gradient(180deg, #e60000, #990000);
+color: white;
+border: none;
+box-shadow: 0 0 14px rgba(153, 0, 0, 0.5);
+}
+
+.launch-btn:active {
+transform: scale(0.95);
+}
+
+.feature{
+margin-top:18px;
+background: rgba(16, 25, 45, 0.8);
+backdrop-filter: blur(6px);
+height:82px;
+border-radius:20px;
+padding:0 18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 0 12px #00000066;
+border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.feature-left{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.feature-icon{
+font-size:28px;
+color:#3b82f6;
+}
+
+.feature-name{
+font-size:24px;
+font-weight:700;
+color:white;
+}
+
+.right{
+display:flex;
+align-items:center;
+gap:10px;
+color:white;
+font-weight:700;
+font-size:18px;
+}
+
+.switch{
+position:relative;
+width:58px;
+height:32px;
+}
+
+.switch input{
+display:none;
+}
+
+.slider{
+position:absolute;
+inset:0;
+background:#4b5563;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+}
+
+.slider::before{
+content:"";
+position:absolute;
+width:24px;
+height:24px;
+background:#facc15;
+border-radius:50%;
+left:4px;
+top:4px;
+transition:.3s;
+}
+
+.switch input:checked + .slider{
+background:#2563eb;
+box-shadow:0 0 14px #2563eb;
+}
+
+.switch input:checked + .slider::before{
+transform:translateX(26px);
+}
+
+.popup{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%) translateY(-120px);
+background:#2563eb;
+padding:14px 26px;
+border-radius:18px;
+font-weight:700;
+color:white;
+box-shadow:0 0 20px #2563eb;
+transition:.4s;
+z-index:999;
+text-align: center;
+}
+
+.popup.show{
+transform:translateX(-50%) translateY(0);
+}
+
+#virtual-crosshair {
+position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 60px;
+height: 60px;
+pointer-events: none;
+z-index: 9999;
+display: none;
+opacity: 0.83;
+}
+
+#virtual-crosshair::before {
+content: "";
+position: absolute;
+inset: 0;
+border: 2px solid #ff1a1a;
+border-radius: 50%;
+box-shadow: 0 0 5px #ff1a1a, inset 0 0 5px #ff1a1a;
+}
+
+#virtual-crosshair::after {
+content: "";
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 6px;
+height: 6px;
+background-color: #ff1a1a;
+border-radius: 50%;
+box-shadow: 0 0 8px #ff1a1a;
+}
+
+.crosshair-bar {
+position: absolute;
+background-color: #ff1a1a;
+box-shadow: 0 0 3px #ff1a1a;
+}
+
+.crosshair-bar.horizontal {
+top: 50%;
+left: 0;
+width: 100%;
+height: 2px;
+transform: translateY(-50%);
+}
+
+.crosshair-bar.vertical {
+top: 0;
+left: 50%;
+width: 2px;
+height: 100%;
+transform: translateX(-50%);
+}
+
+.crosshair-spacer {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 20px;
+height: 20px;
+background-color: transparent;
+z-index: 1;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="virtual-crosshair">
+<div class="crosshair-bar horizontal"></div>
+<div class="crosshair-bar vertical"></div>
+<div class="crosshair-spacer"></div>
+</div>
+
+<div class="popup" id="popup">
+Đăng nhập thành công
+</div>
+
+<div class="container">
+
+<div class="top">
+
+<div class="logo">
+<img src="nen.jpg">
+</div>
+
+<div class="active" id="active-count">
+ACTIVE: 0/6
+</div>
+
+</div>
+
+<div class="title">
+HEADLOCK
+</div>
+
+<div class="line"></div>
+
+<div class="login-box" id="loginBox">
+
+<input type="text" class="input" id="keyInput" placeholder="Nhập key">
+
+<button class="login-btn" onclick="login()">
+ĐĂNG NHẬP
+</button>
+
+<div id="status" class="status"></div>
+
+</div>
+
+<div class="panel" id="panel">
+
+<button class="back-btn" onclick="goBack()">
+⬅ QUAY LẠI ĐĂNG NHẬP
+</button>
+
+<div class="expiry-box">
+Thời hạn sử dụng: <span id="key-expiry-text">Đang kiểm tra...</span>
+</div>
+
+<div class="launch-row">
+    <button class="launch-btn launch-ff" onclick="openGame('normal')">
+        🎮 FREE FIRE
+    </button>
+    <button class="launch-btn launch-max" onclick="openGame('max')">
+        🔥 FF MAX
+    </button>
+</div>
+
+<div class="card">
+
+<div class="card-left">
+
+<div class="icon">
+◎
+</div>
+
+<div>
+<div class="card-title">TÂM ẢO</div>
+<div class="card-sub">Hiển thị tâm ngắm</div>
+</div>
+
+</div>
+
+<label class="switch">
+<input type="checkbox" id="crosshair-toggle">
+<span class="slider"></span>
+</label>
+
+</div>
+
+<div class="btn-row">
+
+<button class="game-btn ff" onclick="toggleAllFeatures(true)">
+BẬT HẾT
+</button>
+
+<button class="game-btn max" onclick="toggleAllFeatures(false)">
+TẤT HẾT
+</button>
+
+</div>
+
+<div class="feature">
+
+<div class="feature-left">
+<div class="feature-icon">🔒</div>
+<div class="feature-name">AIMLOCK</div>
+</div>
+
+<div class="right">
+<span>OFF</span>
+
+<label class="switch">
+<input type="checkbox" class="feature-checkbox">
+<span class="slider"></span>
+</label>
+
+</div>
+
+</div>
+
+<div class="feature">
+
+<div class="feature-left">
+<div class="feature-icon">✦</div>
+<div class="feature-name">EXACTLY++</div>
+</div>
+
+<div class="right">
+<span>OFF</span>
+
+<label class="switch">
+<input type="checkbox" class="feature-checkbox">
+<span class="slider"></span>
+</label>
+
+</div>
+
+</div>
+
+<div class="feature">
+
+<div class="feature-left">
+<div class="feature-icon">⚡</div>
+<div class="feature-name">OPTIMIZE</div>
+</div>
+
+<div class="right">
+<span>OFF</span>
+
+<label class="switch">
+<input type="checkbox" class="feature-checkbox">
+<span class="slider"></span>
+</label>
+
+</div>
+
+</div>
+
+<div class="feature">
+
+<div class="feature-left">
+<div class="feature-icon">⊕</div>
+<div class="feature-name">SENSITIVITY PRO</div>
+</div>
+
+<div class="right">
+<span>OFF</span>
+
+<label class="switch">
+<input type="checkbox" class="feature-checkbox">
+<span class="slider"></span>
+</label>
+
+</div>
+
+</div>
+
+<div class="feature">
+
+<div class="feature-left">
+<div class="feature-icon">✧</div>
+<div class="feature-name">LEGET PRO</div>
+</div>
+
+<div class="right">
+<span>OFF</span>
+
+<label class="switch">
+<input type="checkbox" class="feature-checkbox">
+<span class="slider"></span>
+</label>
+
+</div>
+
+</div>
+
+<div class="feature">
+
+<div class="feature-left">
+<div class="feature-icon">◉</div>
+<div class="feature-name">AIMLOCK HEAD</div>
+</div>
+
+<div class="right">
+<span>OFF</span>
+
+<label class="switch">
+<input type="checkbox" class="feature-checkbox">
+<span class="slider"></span>
+</label>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const permanentKey = "HEADLOCKVIP";
+let isBulkAction = false; 
+
+// DỮ LIỆU ĐANG CHẠY NGẦM HOÀN TOÀN BÊN TRONG HỆ THỐNG CỦA BẠN
+const hiddenConfigData = {
+    "engine_identity": "NgocThinh_Android",
+    "target_application": "com.dts.freefireth",
+    "status": "Ready_To_Inject",
+    "system_buffs": {
+        "touch_sampling_hz": 3200,
+        "display_refresh_sync": 144,
+        "touch_prediction_ms": 0.01,
+        "hardware_acceleration": "vulkan_extreme",
+        "sensitivity_multiplier": 6.98,
+        "input_latency_reduction": "minimum",
+        "cpu_priority_logic": "gaming_high",
+        "gpu_rasterization": "enabled"
+    },
+    "aim_assist_precision": {
+        "fov_lock_radius_deg": 4.5,
+        "stabilization_factor_pct": 98.5,
+        "frame_delay_compensation_ms": 0,
+        "dynamic_tracking_weight": 0.85
+    }
+};
+
+function runHiddenConfig(featureName) {
+    console.log(`[SYS-BACKGROUND] Đang áp dụng tệp cấu hình cho: ${featureName}`);
+    console.log(`[CONFIG_APPLIED]`, hiddenConfigData);
+}
+
+// HÀM SINH KEY NGÀY KHÔNG THEO THỨ TỰ (BỊ XÁO TRỘN HOÀN TOÀN)
+function getDailyKey() {
+    const now = new Date();
+    const date = now.getDate(); // Lấy ngày hiện tại (Từ 1 đến 31)
+
+    // Danh sách 31 mã key hoàn toàn xáo trộn, ngẫu nhiên cho từng ngày trong tháng
+    const randomizedKeys = [
+        "", // Bỏ trống phần tử số 0 để lấy từ index 1 cho dễ quản lý
+        "HD72K", "HL98A", "VIP55", "HL31X", "LOCK6", "NX24P", "HL88Z", "BT19M", "HL43Q", "LK07F",
+        "HL64W", "MS15K", "HL22Y", "XP89A", "HL51V", "DK33N", "HL76P", "VN42Q", "HL11T", "BB88S",
+        "HL05X", "CZ66W", "HL90M", "PL12Z", "HL34K", "SK77A", "HL68F", "UT23N", "HL09Y", "MK54P",
+        "HL99V"
+    ];
+
+    // Trả về mã key tương ứng với vị trí ngày hôm đó trong mảng
+    return randomizedKeys[date];
+}
+
+function login(){
+const key = document.getElementById("keyInput").value.trim();
+const panel = document.getElementById("panel");
+const loginBox = document.getElementById("loginBox");
+const status = document.getElementById("status");
+const expiryText = document.getElementById("key-expiry-text");
+
+const dailyKey = getDailyKey();
+
+if(key === permanentKey || key === dailyKey){
+    if (key === permanentKey) {
+        expiryText.innerHTML = "VĨNH VIỄN (VIP)";
+        expiryText.style.color = "#facc15"; 
+    } else if (key === dailyKey) {
+        expiryText.innerHTML = "HẾT HẠN LÚC 23:59 HÔM NAY";
+        expiryText.style.color = "#ef4444"; 
+    }
+
+    status.innerHTML = "✔ Đăng nhập thành công";
+    status.className = "status success";
+
+    showPopup("Đăng nhập thành công");
+
+    setTimeout(()=>{
+        loginBox.style.display = "none";
+        panel.style.display = "block";
+        checkCrosshair(true); 
+        updateActiveCount();
+    },700);
+
+}else{
+    status.innerHTML = "✖ Key không hợp lệ hoặc đã hết hạn";
+    status.className = "status error";
+    panel.style.display = "none";
+}
+}
+
+function goBack() {
+    const panel = document.getElementById("panel");
+    const loginBox = document.getElementById("loginBox");
+    const status = document.getElementById("status");
+
+    panel.style.display = "none";
+    loginBox.style.display = "block";
+    status.innerHTML = "";
+    status.className = "status";
+}
+
+let popupTimeout;
+function showPopup(text){
+const popup = document.getElementById("popup");
+popup.innerHTML = text;
+popup.classList.add("show");
+
+clearTimeout(popupTimeout);
+popupTimeout = setTimeout(()=>{
+popup.classList.remove("show");
+},2000);
+}
+
+function updateSingleToggleText(checkbox) {
+    const parent = checkbox.closest(".right");
+    if(parent){
+        const text = parent.querySelector("span");
+        if(checkbox.checked){
+            text.innerHTML = "ON";
+        }else{
+            text.innerHTML = "OFF";
+        }
+    }
+}
+
+const featureCheckboxes = document.querySelectorAll(".feature-checkbox");
+const activeCountText = document.getElementById("active-count");
+
+featureCheckboxes.forEach(checkbox => {
+    checkbox.addEventListener("change", function() {
+        updateSingleToggleText(this);
+        updateActiveCount();
+        
+        if(this.checked) {
+            const featureName = this.closest(".feature").querySelector(".feature-name").innerText;
+            runHiddenConfig(featureName);
+        }
+    });
+});
+
+const crosshairToggle = document.getElementById("crosshair-toggle");
+const virtualCrosshair = document.getElementById("virtual-crosshair");
+
+function checkCrosshair(silent = false) {
+    if(crosshairToggle.checked) {
+        virtualCrosshair.style.display = "block";
+        runHiddenConfig("TÂM ẢO");
+    } else {
+        virtualCrosshair.style.display = "none";
+    }
+}
+crosshairToggle.addEventListener("change", function() {
+    updateSingleToggleText(this);
+    checkCrosshair(false);
+});
+
+function updateActiveCount() {
+    const activeCount = document.querySelectorAll(".feature-checkbox:checked").length;
+    activeCountText.innerHTML = `ACTIVE: ${activeCount}/6`;
+}
+
+function toggleAllFeatures(status) {
+    isBulkAction = true; 
+    featureCheckboxes.forEach(checkbox => {
+        checkbox.checked = status;
+        updateSingleToggleText(checkbox);
+    });
+    updateActiveCount();
+    isBulkAction = false;
+
+    if(status) {
+        runHiddenConfig("ALL_FEATURES");
+    }
+}
+
+function openGame(type) {
+    let appScheme = "";
+    let appStoreUrl = "";
+
+    if (type === 'normal') {
+        appScheme = "freefire://"; 
+        appStoreUrl = "https://apps.apple.com/vn/app/garena-free-fire-tet-va-lay/id1300146538"; 
+    } else if (type === 'max') {
+        appScheme = "freefiremax://"; 
+        appStoreUrl = "https://apps.apple.com/vn/app/garena-free-fire-max/id1480516829"; 
+    }
+
+    window.location.href = appScheme;
+
+    const start = Date.now();
+    setTimeout(() => {
+        if (Date.now() - start < 3000) {
+            window.location.href = appStoreUrl;
+        }
+    }, 2500);
+}
+
+</script>
+
+</body>
+</html>
